@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+  <meta name="description" content="Classic Tic Tac Toe game with checkmark and X symbols." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
+      padding-bottom: 70px;
+    }
+
+    /* ── Title ─────────────────────────────────── */
+    #game-title {
+      color: #fff;
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* ── Status ────────────────────────────────── */
+    #status-text {
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      min-height: 2rem;
+      margin-bottom: 24px;
+    }
+
+    /* ── Board ─────────────────────────────────── */
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: min(360px, 92vw);
+    }
+
+    /* ── Cell ──────────────────────────────────── */
+    .cell {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #fff;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+      outline: none;
+    }
+    .cell:not(:disabled):hover {
+      transform: scale(1.06);
+    }
+    .cell:disabled {
+      cursor: default;
+    }
+
+    /* Winning cell → blue border */
+    .cell.winner {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px #3b82f6;
+    }
+
+    /* ── Symbols ───────────────────────────────── */
+    /* Checkmark (Player 1 / X) */
+    .sym-check {
+      width: 55%;
+      height: 55%;
+      display: inline-block;
+    }
+
+    /* Cross (Player 2 / O) */
+    .sym-cross {
+      width: 50%;
+      height: 50%;
+      display: inline-block;
+    }
+
+    /* Pop-in animation */
+    @keyframes popIn {
+      0%   { transform: scale(0); opacity: 0; }
+      60%  { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.3s ease forwards; }
+
+    /* ── RESET bar ─────────────────────────────── */
+    #reset-btn {
+      position: fixed;
+      bottom: 0; left: 0;
+      width: 100%;
+      background: #e05c6a;
+      color: #fff;
+      font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 20px 0;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      z-index: 100;
+    }
+    #reset-btn:hover  { background: #c94050; }
+    #reset-btn:active { background: #b03040; }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="game-title">Tic-Tac-Toe</h1>
+
+  <p id="status-text">Player 1's Turn</p>
+
+  <div id="board"></div>
+
+  <button id="reset-btn">Reset</button>
+
+  <script src="game.js"></script>
+</body>
+</html>
